@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb);
+  background-size: 600% 600%;
+  animation: gradient 10s ease infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 60px 40px;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  border-radius: 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  animation: floatBox 6s ease-in-out infinite;
+}
+
+@keyframes floatBox {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+h1 {
+  color: #e63946;
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin-top: 20px;
+  color: #ff006e;
+  animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.05); }
+  50% { transform: scale(1); }
+}
+
+.message {
+  font-size: 16px;
+  color: #333;
+}
+
+.buttons {
+  margin-top: 30px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+#yesBtn {
+  background-color: #ff4d6d;
+  color: white;
+  margin-right: 10px;
+}
+
+#yesBtn:hover {
+  transform: scale(1.1);
+}
+
+#noBtn {
+  background-color: #adb5bd;
+  color: white;
+  position: relative;
+}
+
+.hidden {
+  display: none;
+}
+
+#response {
+  margin-top: 30px;
+}
+
+#response h1 {
+  font-size: 32px;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  opacity: 0.7;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  10% { opacity: 0.8; }
+  100% {
+    transform: translateY(-110vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.petal {
+  position: fixed;
+  top: -20px;
+  opacity: 0.8;
+  animation: fall linear infinite;
+  z-index: 2;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.rose {
+  position: absolute;
+  top: 40px;
+  width: 220px;
+  z-index: 2;
+  stroke: #c9184a;
+  fill: none;
+  animation: bloom 6s ease-in-out infinite;
+}
+
+.rose .petal {
+  stroke-width: 2.5;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawPetal 4s ease forwards;
+}
+
+.p1 { animation-delay: 0s; }
+.p2 { animation-delay: 1.5s; }
+.p3 { animation-delay: 3s; }
+
+@keyframes drawPetal {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes bloom {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.rose.filled path {
+  fill: #c9184a;
+  transition: fill 2s ease;
+}
+
+.frame {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.frame rect {
+  fill: none;
+  stroke: #ff4d6d;
+  stroke-width: 1.5;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: drawFrame 4s ease forwards;
+}
+
+@keyframes drawFrame {
+  to { stroke-dashoffset: 0; }
+}
+
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 182, 193, 0.8);
+  animation: sparkle 3s infinite;
+}
+
+@keyframes sparkle {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+.memories {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.memory {
+  position: absolute;
+  top: -120px;
+  width: 120px;
+  border-radius: 16px;
+  opacity: 0.9;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  animation: memoryFall linear forwards;
+}
+
+@keyframes memoryFall {
+  to {
+    transform: translateY(120vh) rotate(8deg);
+    opacity: 0;
+  }
+}
